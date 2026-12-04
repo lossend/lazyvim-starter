@@ -1,28 +1,26 @@
+-- Language servers and tools for languages without a LazyVim lang extra.
+-- Servers covered by extras (gopls, vtsls, pyright, jdtls, rust-analyzer, ...)
+-- are installed by the extras themselves; do not list them here, because
+-- mason-lspconfig auto-enables every installed server and duplicates clash.
 return {
   {
     "mason-org/mason.nvim",
     opts = {
       ensure_installed = {
-        "stylua",
-        "lua-language-server",
-        "shfmt",
-        "flake8",
-        "goimports",
-        "gopls",
-        "eslint-lsp",
-        "json-lsp",
-        "prettierd",
-        "typescript-language-server",
-        "html-lsp",
-        "css-lsp",
         "bash-language-server",
-        "python-lsp-server",
-        "jdtls",
-        "google-java-format",
-        "rust-analyzer",
-        "rustfmt",
+        "css-lsp",
+        -- "erlang-ls", -- needs an Erlang/OTP toolchain (erl, escript); re-enable once installed
         "helm-ls",
-        "erlang-ls",
+        "html-lsp",
+      },
+    },
+  },
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        -- python-lsp-server duplicates basedpyright + ruff diagnostics.
+        pylsp = { enabled = false },
       },
     },
   },
