@@ -41,6 +41,16 @@ vim.api.nvim_create_autocmd("VimEnter", {
         fail("plugin should not be configured: " .. name)
       end
     end
+    -- Colorschemes must stay installed and the default must load.
+    for _, name in ipairs({ "tokyonight.nvim", "solarized.nvim", "catppuccin" }) do
+      if not require("lazy.core.config").plugins[name] then
+        fail("colorscheme plugin missing: " .. name)
+      end
+    end
+    if vim.g.colors_name ~= "tokyonight-storm" then
+      fail("expected colorscheme tokyonight-storm, got " .. tostring(vim.g.colors_name))
+    end
+
     if not require("lazy.core.config").plugins["sidekick.nvim"] then
       fail("sidekick.nvim is not configured")
     end
